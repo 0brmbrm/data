@@ -54,8 +54,13 @@
         <div data-i18n="Clinic Staff">Clinic Staff</div>
         </a>
         <a href="patientregistry" class="menu-link">
-        <i class="menu-icon icon-base ti tabler-nurse"></i>
+        <i class="menu-icon icon-base ti tabler-bed"></i>
         <div data-i18n="Patient Registry">Patient Registry</div>
+        </a>
+        </a>
+        <a href="laboratory" class="menu-link">
+        <i class="menu-icon icon-base ti tabler-test-pipe"></i>
+        <div data-i18n="Laboratory Assays">Laboratory Assays</div>
         </a>
     </li>
 

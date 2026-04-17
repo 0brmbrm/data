@@ -94,7 +94,9 @@
                     'home',
                     'staffclinic',
                     'logout',
-                    'patientregistry'
+                    'patientregistry',
+                    'laboratory'
+
                 ];
 
                 if (in_array($route, $allowedRoutes)) {
@@ -177,7 +179,8 @@
           "staffclinic.js",
           "med.js"
         ],
-        "patientregistry" => ["patientregistry.js"]
+        "patientregistry" => ["patientregistry.js"],
+        "laboratory" => ["laboratory.js"]
       ];
 
       if (array_key_exists($route, $routeScripts)) {

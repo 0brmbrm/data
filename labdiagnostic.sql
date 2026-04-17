@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Apr 06, 2026 at 02:11 AM
+-- Generation Time: Apr 17, 2026 at 02:06 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -20,6 +20,26 @@ SET time_zone = "+00:00";
 --
 -- Database: `labdiagnostic`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `assays`
+--
+
+CREATE TABLE `assays` (
+  `id` int NOT NULL,
+  `code` varchar(5) NOT NULL,
+  `abbr` varchar(30) NOT NULL,
+  `description` varchar(40) NOT NULL,
+  `category` varchar(25) NOT NULL,
+  `atype` varchar(10) NOT NULL,
+  `result` varchar(10) NOT NULL,
+  `specimen` varchar(20) NOT NULL,
+  `unit` varchar(25) NOT NULL,
+  `price` int NOT NULL,
+  `remarks` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -49,7 +69,7 @@ CREATE TABLE `clinicstaff` (
 --
 
 INSERT INTO `clinicstaff` (`id`, `empid`, `firstname`, `lastname`, `mi`, `extension`, `designation`, `prc`, `mobile`, `alternate`, `datehired`, `address`, `encodedby`, `estatus`) VALUES
-(1, 'CS0001', 'Markh', 'Jamandre', 'Z', '', 'Billing Officer', '12345', '', '', NULL, '', 'EM00001', '');
+(1, 'CS0001', 'Markhasdf', 'Jamandre', 'Z', '', 'Billing Officer', '12345', '', '', NULL, '', 'EM00001', '');
 
 -- --------------------------------------------------------
 
@@ -123,7 +143,14 @@ INSERT INTO `logintracker` (`id`, `empid`, `cdate`, `ctime`, `cday`) VALUES
 (51, 'EM00001', '2026-04-06', '08:45 AM', 'Monday'),
 (52, 'EM00001', '2026-04-06', '09:24 AM', 'Monday'),
 (53, 'EM00001', '2026-04-06', '09:53 AM', 'Monday'),
-(54, 'EM00001', '2026-04-06', '09:55 AM', 'Monday');
+(54, 'EM00001', '2026-04-06', '09:55 AM', 'Monday'),
+(55, 'EM00001', '2026-04-06', '10:12 AM', 'Monday'),
+(56, 'EM00001', '2026-04-06', '10:21 AM', 'Monday'),
+(57, 'EM00001', '2026-04-06', '10:30 AM', 'Monday'),
+(58, 'EM00001', '2026-04-06', '10:48 AM', 'Monday'),
+(59, 'EM00001', '2026-04-06', '11:02 AM', 'Monday'),
+(60, 'EM00001', '2026-04-06', '11:10 AM', 'Monday'),
+(61, 'EM00001', '2026-04-17', '08:13 AM', 'Friday');
 
 -- --------------------------------------------------------
 
@@ -153,13 +180,9 @@ CREATE TABLE `patient` (
 --
 
 INSERT INTO `patient` (`id`, `patientid`, `firstname`, `lastname`, `mi`, `extension`, `birthdate`, `gender`, `nationality`, `email`, `mobile`, `alternate`, `address`, `encodedby`) VALUES
-(1, '', 'sdfsd', 'sdfdsf', '', '', NULL, '', '', '', '', '', '', ''),
-(2, '', 'sdgsd', 'gsdgdr', '', '', NULL, '', '', '', '', '', '', ''),
-(3, 'PI00000003', 'esf', 'asfs', '', '', NULL, '', '', '', '', '', '', ''),
-(4, 'PI00000004', 'asdfgnm,', 'as', '', '', NULL, '', '', '', '', '', '', ''),
-(5, 'PI00000005', 'waaah', 'sdgd', 's', '', NULL, '', '', 'sdghsdhgerr', '', '', 'sdghsdhgerr', ''),
-(6, 'PI00000006', 'qawsedrftg', 'asdfgh', '', '', NULL, '', '', '', '', '', '', ''),
-(7, 'PI00000007', 'qawsedrftg', 'wertt', '', '', NULL, '', '', '', '', '', '', '');
+(1, 'PI00000001', 'asdh', 'qwert', 's', '', NULL, '', '', '', '1231354', '', '', ''),
+(2, 'PI00000002', 'sdgsdfg', 'asdfgj', 'X', '', NULL, '', '', '', '', '', '', ''),
+(3, 'PI00000003', 'q2ew', 'qwe', '', '', NULL, '', '', '', '', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -185,6 +208,13 @@ INSERT INTO `userrights` (`id`, `userid`, `empid`, `username`, `upassword`) VALU
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `assays`
+--
+ALTER TABLE `assays`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `code` (`code`);
 
 --
 -- Indexes for table `clinicstaff`
@@ -218,6 +248,12 @@ ALTER TABLE `userrights`
 --
 
 --
+-- AUTO_INCREMENT for table `assays`
+--
+ALTER TABLE `assays`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `clinicstaff`
 --
 ALTER TABLE `clinicstaff`
@@ -227,13 +263,13 @@ ALTER TABLE `clinicstaff`
 -- AUTO_INCREMENT for table `logintracker`
 --
 ALTER TABLE `logintracker`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
 
 --
 -- AUTO_INCREMENT for table `patient`
 --
 ALTER TABLE `patient`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `userrights`
