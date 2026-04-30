@@ -95,8 +95,8 @@
                     'staffclinic',
                     'logout',
                     'patientregistry',
-                    'laboratory'
-
+                    'laboratory',
+                    'resetloginaccount'
                 ];
 
                 if (in_array($route, $allowedRoutes)) {
@@ -180,7 +180,8 @@
           "med.js"
         ],
         "patientregistry" => ["patientregistry.js"],
-        "laboratory" => ["laboratory.js"]
+        "laboratory" => ["laboratory.js"],
+        "resetloginaccount" => ["resetloginaccount.js"]
       ];
 
       if (array_key_exists($route, $routeScripts)) {

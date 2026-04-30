@@ -28,4 +28,11 @@ class ControllerUserRights{
 			
 		}
 	}
+
+	static public function ctrSearchUserRights($empid){
+	   	$answer = (new ModelUserRights)->mdlSearchUserRights($empid);
+		return $answer;
+	}
+
+
 }

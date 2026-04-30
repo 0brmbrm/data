@@ -61,4 +61,17 @@ class ModelUserRights{
 		$stmt -> close();
 		$stmt = null;
 	}		
+
+	static public function mdlSearchUserRights($empid){
+        $stmt = (new Connection)->connect()->prepare(
+            "SELECT * FROM clinicstaff WHERE empid = :empid"
+        );
+
+        $stmt->bindParam(":empid", $empid, PDO::PARAM_STR);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt->closeCursor();
+        $stmt=null();
+        return $stmt;
+    }
 }
