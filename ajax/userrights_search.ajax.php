@@ -17,3 +17,15 @@ if (isset($_POST["empid"])){
     $searchUser -> empid = $_POST["empid"];
     $searchUser -> getUserRights();
 }
+
+if (isset ($_POST["username"]) && isset ($_POST["password"])){
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+
+    $answer = (new ModelUserRights)->mdlUserRights($username, $password);
+    if ($answer) {
+        echo json_encode(["status" => 'ok']);
+    }else {
+        echo json_encode(["status" => 'invalid']);
+    }
+}

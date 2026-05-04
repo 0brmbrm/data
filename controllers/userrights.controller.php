@@ -29,8 +29,8 @@ class ControllerUserRights{
 		}
 	}
 
-	static public function ctrSearchUserRights($empid){
-	   	$answer = (new ModelUserRights)->mdlSearchUserRights($empid);
+	static public function ctrEditCredentials($data){
+	   	$answer = (new ModelUserRights)->mdlEditCredentials($data);
 		return $answer;
 	}
 

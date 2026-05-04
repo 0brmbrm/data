@@ -62,16 +62,31 @@ class ModelUserRights{
 		$stmt = null;
 	}		
 
-	static public function mdlSearchUserRights($empid){
+	static public function mdlUserRights($username, $password){
         $stmt = (new Connection)->connect()->prepare(
-            "SELECT * FROM clinicstaff WHERE empid = :empid"
+            "SELECT username, upassword FROM userrights WHERE username = :username AND upassword = :password"
         );
 
-        $stmt->bindParam(":empid", $empid, PDO::PARAM_STR);
+        $stmt->bindParam(":username", $username, PDO::PARAM_STR);
+		$stmt->bindParam(":password", $password, PDO::PARAM_STR);
         $stmt->execute();
         return $stmt->fetch(PDO::FETCH_ASSOC);
-        $stmt->closeCursor();
-        $stmt=null();
-        return $stmt;
     }
+
+	static public function mdlEditCredentials($data){
+		$stmt = (new Connection)->connect()->prepare("  
+			UPDATE userrights SET 
+				username = :username,
+				upassword = :password
+			WHERE empid = :empid
+		");
+
+		$stmt->bindParam(":empid", $data["empid"], PDO::PARAM_STR);
+        $stmt->bindParam(":username", $data["username"], PDO::PARAM_STR);
+        $stmt->bindParam(":password", $data["password"], PDO::PARAM_STR);
+
+        return ($stmt->execute()) ? "ok" : "error";
+	}
+
+	
 }
